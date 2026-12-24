@@ -226,7 +226,7 @@ def validate(answer):
     return isinstance(obj, dict) and obj.keys() == FIELDS and all(isinstance(v, str) for v in obj.values())
 
 
-def attempt(cli, prompt, root, deadline, entry):
+def attempt(cli, prompt, root, deadline, entry, validator=validate):
     exchange = Exchange(prompt, run.OLLAMA_PORT, TRIAL)
     server = listen(exchange)
     start = time.monotonic()
@@ -250,7 +250,7 @@ def attempt(cli, prompt, root, deadline, entry):
             answer = "".join(exchange.answer)
             if output.strip() != answer.strip():
                 raise Stop("cli_provider_mismatch")
-            if not validate(answer):
+            if not validator(answer):
                 raise Stop("invalid_answer_shape")
             return answer
     finally:

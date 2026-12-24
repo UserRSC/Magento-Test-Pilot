@@ -1,6 +1,16 @@
 # Magento Test Pilot
 
-A small Magento Open Source 2.4.8 and Hyvä practice exercise. It checks how a local model answers the same nine questions in two fresh Hermes sessions. The first session receives only a synthetic task. The second receives the same task with a worked example about a different entity.
+## Pilot 02 · 50 questions across ten topics
+
+[Run the benchmark](magnesium-pilot/PILOT02.md) or [review the question bank](magnesium-pilot/pilot02.json). Pilot 02 schedules 100 local Hermes sessions using Qwen4, with baseline and assisted trials for each question. It saves progress privately and supports pause, stop and resume.
+
+```bash
+python3 -B magnesium-pilot/pilot02.py --run first-02
+```
+
+## Pilot 01 · Original knowledge test
+
+Pilot 01 is a small Magento Open Source 2.4.8 and Hyvä practice exercise. It checks how a local model answers the same nine questions in two fresh Hermes sessions. The first session receives only a synthetic task. The second receives the same task with a worked example about a different entity.
 
 ## Controlled Qwen4 run
 

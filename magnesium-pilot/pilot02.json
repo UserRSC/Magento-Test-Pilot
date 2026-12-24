@@ -1,0 +1,302 @@
+[
+  {
+    "id": "Q01",
+    "category": "Magento architecture",
+    "question": "A module lives in app/code/Studio/Badge. Give the component name passed as the second argument of ComponentRegistrar::register for this module.",
+    "note": "The module in app/code/Acme/Promo registers as Acme_Promo. Keep case and use the module naming convention."
+  },
+  {
+    "id": "Q02",
+    "category": "Magento architecture",
+    "question": "The route id is showroom and its frontName is samples. The request /samples/card/view resolves to controller Card, action View. Give the default full action layout handle without .xml.",
+    "note": "A route whose id is trade and storefront alias is buy uses trade_quote_edit for Quote/Edit. The alias belongs to the URL."
+  },
+  {
+    "id": "Q03",
+    "category": "Magento architecture",
+    "question": "Add an observer for the storefront area only. What is the module-relative XML file path for the event declaration?",
+    "note": "An Admin-only observer is declared in etc/adminhtml/events.xml. Storefront layout files use the frontend area code."
+  },
+  {
+    "id": "Q04",
+    "category": "Magento architecture",
+    "question": "The service class is Studio\\Badge\\Api\\BadgeRepositoryInterface. Following Magento service contract conventions, give the FQCN for its BadgeInterface data entity.",
+    "note": "Acme's Promo service lives in Api. Its RuleInterface record lives in Acme\\Promo\\Api\\Data."
+  },
+  {
+    "id": "Q05",
+    "category": "Magento architecture",
+    "question": "A module changes another module's merged layout and already declares its Composer dependency. Which XML element directly inside module in etc/module.xml lists modules to load first? Return only the element name.",
+    "note": "Composer resolves package requirements. The module XML sequence of dependencies determines config merge order. The dependent module lists prerequisites inside a container."
+  },
+  {
+    "id": "Q06",
+    "category": "Dependency injection and plugins",
+    "question": "A global plugin named badge_price affects every area. In etc/frontend/di.xml you redeclare it on the same type and name. Give the single XML attribute assignment that switches it off for the storefront, with double quotes.",
+    "note": "A matching plugin declaration can override an earlier one. A plugin with disabled=\"false\" is enabled. Use a boolean word."
+  },
+  {
+    "id": "Q07",
+    "category": "Dependency injection and plugins",
+    "question": "An interceptor needs to change a successful getFinalPrice result without suppressing the original call. Give the return-value plugin method name.",
+    "note": "A plugin that transforms the result of loadItem uses afterLoadItem. Preserve the subject method's internal capitals."
+  },
+  {
+    "id": "Q08",
+    "category": "Dependency injection and plugins",
+    "question": "A price starts at 12. A before plugin with sortOrder 40 doubles it. A before plugin with sortOrder 5 adds 3. Both return the replacement arguments. No around plugins run. What integer reaches the original method?",
+    "note": "Before plugins execute in ascending sortOrder. Each receives the argument list returned by the previous one."
+  },
+  {
+    "id": "Q09",
+    "category": "Dependency injection and plugins",
+    "question": "A before plugin on setPair($sku, $qty) must replace only the quantity with $newQty. Return the complete short PHP array expression for its replacement arguments, without return or a semicolon.",
+    "note": "Before plugins return the full positional argument list if they change it. Changing a city in setAddress($name, $city) gives [$name, $newCity]."
+  },
+  {
+    "id": "Q10",
+    "category": "Dependency injection and plugins",
+    "question": "A global preference binds PriceInterface to RetailPrice. Only Admin should resolve it to TradePrice. Give the module-relative path for the overriding DI XML.",
+    "note": "The web API REST area can override global wiring in etc/webapi_rest/di.xml. The Admin area code is adminhtml."
+  },
+  {
+    "id": "Q11",
+    "category": "Database schema and patches",
+    "question": "A new table must be declared using Magento declarative schema. Give the module-relative XML file path that defines the table, excluding the whitelist.",
+    "note": "The schema declaration and db_schema_whitelist.json sit together in etc. Remove the whitelist suffix and use the XML format for the declaration."
+  },
+  {
+    "id": "Q12",
+    "category": "Database schema and patches",
+    "question": "Data patch AddFinish must run after CreateFinishGroup. Which static method of AddFinish declares that dependency? Give its name only.",
+    "note": "A patch class exposes a static getter for its dependencies. The getter returns an array of prerequisite patch classes. The aliases getter has a different job."
+  },
+  {
+    "id": "Q13",
+    "category": "Database schema and patches",
+    "question": "A data patch was renamed after release. Which instance method returns its former class names to avoid applying it twice? Give its name only.",
+    "note": "The patch history records class names. A renamed patch advertises its aliases through a plural getter. This is distinct from dependencies."
+  },
+  {
+    "id": "Q14",
+    "category": "Database schema and patches",
+    "question": "Data patch LinkOptions depends on CreateOptions. CreateOptions depends on AddAttribute. AddAttribute alone is in patch_list. On the next upgrade give the pending class basenames in application order, comma-separated.",
+    "note": "If IndexColours depends on SeedColours, apply SeedColours first unless it is already in the patch history. Do not rerun applied patches."
+  },
+  {
+    "id": "Q15",
+    "category": "Database schema and patches",
+    "question": "A data patch no longer runs on setup:upgrade. On a database with no table prefix, give the name of the core table to inspect for applied patch class names.",
+    "note": "Setup versions are in setup_module. PatchHistory separately records the list of executed patches by patch_name in a two-word snake_case table."
+  },
+  {
+    "id": "Q16",
+    "category": "Hyvä development",
+    "question": "A PHP class for a Hyvä product card is rejected as a Magento block argument. Give the full Magento interface name required for a view model, without a leading slash.",
+    "note": "A category card's view model implements the argument contract from Magento\\Framework\\View\\Element\\Block. The short interface name is ArgumentInterface."
+  },
+  {
+    "id": "Q17",
+    "category": "Hyvä development",
+    "question": "In a Hyvä template, Badge is an imported class alias. Give the PHP expression that obtains Badge::class from the standard $viewModels registry with no ESI context. Omit the semicolon.",
+    "note": "A template can load an imported Inventory view model with $viewModels->require(Inventory::class). No object manager call is needed."
+  },
+  {
+    "id": "Q18",
+    "category": "Hyvä development",
+    "question": "A cache-tagged Hyvä view model is only used in a Varnish ESI block. With ProductBadge imported, give the two-argument $viewModels registry expression that supplies the current $block. Omit the semicolon.",
+    "note": "To associate tags with an ESI fragment, supply the block as the second argument of require. A regular call is $viewModels->require(Menu::class)."
+  },
+  {
+    "id": "Q19",
+    "category": "Hyvä development",
+    "question": "A Hyvä widget must request fresh customer section data after a successful Ajax POST. Which window event should it dispatch? Give the event name only.",
+    "note": "Hyva has separate events for requesting a reload and receiving private data. The request verb is reload and the payload type is customer-section-data. Event names use hyphens."
+  },
+  {
+    "id": "Q20",
+    "category": "Hyvä development",
+    "question": "Hyvä has broadcast the private-content-loaded event. In an Alpine handler, give the JavaScript property path starting with $event for the cart section's summary_count. Use dot notation.",
+    "note": "In an Alpine listener the customer section's firstname is $event.detail.data.customer.firstname."
+  },
+  {
+    "id": "Q21",
+    "category": "Tailwind CSS and Alpine.js",
+    "question": "A theme has package-lock.json. Its scripts are prebundle, bundle and watch. The bundle script builds release CSS. Give one shell line to clean-install locked dependencies and run bundle only if installation succeeds. Use npm, explicit run and &&.",
+    "note": "For a locked project with a release script called dist, a reproducible sequence is npm ci && npm run dist. The pre-script runs automatically."
+  },
+  {
+    "id": "Q22",
+    "category": "Tailwind CSS and Alpine.js",
+    "question": "Tailwind 4 must scan an extra folder called ../cards relative to the CSS entry. Give the complete @source directive with that exact relative path, double quotes and a final semicolon.",
+    "note": "A path relative to the stylesheet can be registered with @source \"./widgets\". End a CSS at-rule with a semicolon."
+  },
+  {
+    "id": "Q23",
+    "category": "Tailwind CSS and Alpine.js",
+    "question": "A Tailwind 4 build cannot see the runtime string bg-{colour}-600. Only amber and lime are allowed. Give the two complete static class tokens to put in a lookup map, alphabetically, separated by one space.",
+    "note": "A static map for text colour can contain text-blue-400 and text-red-400. The scanner needs complete tokens in source."
+  },
+  {
+    "id": "Q24",
+    "category": "Tailwind CSS and Alpine.js",
+    "question": "An Alpine 3 component must listen on window for a lower-case badge-updated event emitted by a sibling. Give only the @ shorthand attribute name, including the modifier.",
+    "note": "A listener on a different DOM branch can use @basket-changed.window. Custom event names can contain hyphens."
+  },
+  {
+    "id": "Q25",
+    "category": "Tailwind CSS and Alpine.js",
+    "question": "In Alpine 3, $refs.panel is updated after reactive state changes. Give the magic helper name including $ used to defer a callback until the DOM update has finished.",
+    "note": "Alpine's next tick helper takes a callback after reactive DOM changes. Alpine magic names use a dollar prefix and lower camel case."
+  },
+  {
+    "id": "Q26",
+    "category": "Cache management",
+    "question": "A new Magento block must contribute product tags to full page cache. Give the FQCN of the cache identity interface the block implements.",
+    "note": "A category block that supplies identities uses the DataObject contract named IdentityInterface under Magento\\Framework."
+  },
+  {
+    "id": "Q27",
+    "category": "Cache management",
+    "question": "A block already implements the cache identity interface. Give the PHP expression that obtains the injected $this->product object's own identity array unchanged. Omit return and the semicolon.",
+    "note": "For an injected category the identity array comes from $this->category->getIdentities(). The cache key and the invalidation tags have different jobs."
+  },
+  {
+    "id": "Q28",
+    "category": "Cache management",
+    "question": "A catalog category page has three normal layout blocks and a single child declared cacheable=\"false\". With full page cache enabled, is the entire resulting page eligible for full page caching? Answer yes or no.",
+    "note": "On a CMS page one explicitly non-cacheable block disqualifies the page. Private fragments can instead be loaded on the client."
+  },
+  {
+    "id": "Q29",
+    "category": "Cache management",
+    "question": "In a development environment you need to clean only the block HTML output cache. Give the shortest full command starting with bin/magento cache:clean and the one canonical cache type ID.",
+    "note": "Page cache uses bin/magento cache:clean full_page. The block HTML identifier is the two lower-case words block and html separated by an underscore."
+  },
+  {
+    "id": "Q30",
+    "category": "Cache management",
+    "question": "Cache keys are A for product 74 in store 1, B for product 74 in store 2, C for product 75 in store 1 and D for a list of 74 and 75. Each entry carries a tag for every product shown, independent of store. Cleaning only the product 74 tag invalidates which keys? Give sorted comma-separated letters.",
+    "note": "Keys distinguish variants. Tags group records to invalidate. A list record is removed on any matching tag, even if its other tags are untouched."
+  },
+  {
+    "id": "Q31",
+    "category": "Checkout and order processing",
+    "question": "An authenticated shopper has a numeric quote ID. Which CartRepositoryInterface method loads the quote by ID while requiring it to be active? Give only the method name.",
+    "note": "The customer-based active lookup is getActiveForCustomer. The ID-based active lookup omits the customer qualifier."
+  },
+  {
+    "id": "Q32",
+    "category": "Checkout and order processing",
+    "question": "After payment information is set, name the CartManagementInterface method that submits a quote by cart ID and returns the order ID. Give the method name only.",
+    "note": "CartManagementInterface distinguishes creating a cart from placing an order. The latter method uses a lower-camel verb followed by Order."
+  },
+  {
+    "id": "Q33",
+    "category": "Checkout and order processing",
+    "question": "A receipt must display the customer-facing order number. Give the OrderInterface getter for that value rather than the database entity ID. Give only the method name.",
+    "note": "The public order number is the increment_id field. Magento data getters turn snake_case into PascalCase after get."
+  },
+  {
+    "id": "Q34",
+    "category": "Checkout and order processing",
+    "question": "An observer needs both order and quote after QuoteManagement successfully submits the order and deactivates the quote. Which sales_model_service_quote_submit_* event should it observe? Give the complete name.",
+    "note": "Quote submission has before, success and failure event suffixes. A payment error path must be kept separate from successful submission."
+  },
+  {
+    "id": "Q35",
+    "category": "Checkout and order processing",
+    "question": "An integration must make capture webhooks idempotent. Events in arrival order are (A,7), (A,7), (B,7), (A,8), (B,7). Each tuple is merchant and event ID. A unique constraint covers both. Starting empty, how many distinct captures should run? Give an integer.",
+    "note": "An event ID is unique only within a merchant. Two identical tuples count once, but (A,1) and (B,1) count separately."
+  },
+  {
+    "id": "Q36",
+    "category": "REST and GraphQL",
+    "question": "An authenticated customer token should list line items in the caller's own cart. Give the HTTP verb and standard Magento REST route beginning /V1, separated by a space. Omit the host and store prefix.",
+    "note": "The caller's cart uses /V1/carts/mine. Listing a nested collection uses GET with the collection name added as the last segment."
+  },
+  {
+    "id": "Q37",
+    "category": "REST and GraphQL",
+    "question": "Remove line item 17 from a guest cart with masked ID ZX9. Give the standard HTTP verb and /V1 route separated by one space, with concrete IDs.",
+    "note": "A guest line update uses PUT /V1/guest-carts/ABC/items/3. Removal addresses the same resource using the deletion verb."
+  },
+  {
+    "id": "Q38",
+    "category": "REST and GraphQL",
+    "question": "The GraphQL addProductsToCart mutation rejects cart_id as an argument. Give the exact argument name that replaces it for the masked cart identifier.",
+    "note": "This mutation pairs a lower-camel cart identifier with cartItems. The older cart query uses snake_case. Use Id for the identifier suffix."
+  },
+  {
+    "id": "Q39",
+    "category": "REST and GraphQL",
+    "question": "The GraphQL products query has 41 matching records. Give the named pagination arguments for the last non-empty page at 12 per page. Use page size first, then current page, with a comma and no parentheses.",
+    "note": "Pages start at one. With 25 products and 10 per page the final page uses pageSize: 10, currentPage: 3."
+  },
+  {
+    "id": "Q40",
+    "category": "REST and GraphQL",
+    "question": "A module adds a field to a GraphQL type. Give the exact module-relative schema file path Magento merges for that extension.",
+    "note": "Magento reads GraphQL schema contributions from etc. The filename combines schema with the graphqls extension."
+  },
+  {
+    "id": "Q41",
+    "category": "Security and permissions",
+    "question": "An Admin controller extending Magento\\Backend\\App\\Action must require the existing resource Studio_Badge::publish. Give the complete public class constant declaration using single quotes, no type, and a final semicolon.",
+    "note": "Magento's inherited Admin authorisation check reads static::ADMIN_RESOURCE. A resource ID has the format Vendor_Module::resource."
+  },
+  {
+    "id": "Q42",
+    "category": "Security and permissions",
+    "question": "A new frontend action should accept only HTTP POST using Magento's action marker interface. Give the FQCN of the interface.",
+    "note": "A GET-only action implements Magento\\Framework\\App\\Action\\HttpGetActionInterface. Verb names use title case."
+  },
+  {
+    "id": "Q43",
+    "category": "Security and permissions",
+    "question": "A template prints an untrusted product label into a double-quoted title attribute. Give only the Magento Escaper method for this plain HTML attribute context.",
+    "note": "HTML text uses escapeHtml. A plain attribute adds the Attr suffix. URL, JavaScript and CSS contexts have separate methods."
+  },
+  {
+    "id": "Q44",
+    "category": "Security and permissions",
+    "question": "A repository returns orders (entity_id, customer_id) of (601,72), (602,14), (603,null), (604,72). Session customer 72 requests a batch download of all four and posts customer_id=14. Which entity IDs pass a strict owner-only check? Return sorted IDs separated by a comma.",
+    "note": "Use the authenticated customer for ownership. A guest record with no customer ID does not belong to a signed-in account. Ignore client-supplied identities."
+  },
+  {
+    "id": "Q45",
+    "category": "Security and permissions",
+    "question": "A custom standard storefront POST form lacks Magento's CSRF token field. Give the conventional HTML input name for the form key, without quotes.",
+    "note": "The form token is returned by getFormKey(). The conventional POST parameter is its two-word label in lower snake_case."
+  },
+  {
+    "id": "Q46",
+    "category": "Debugging and fault correction",
+    "question": "A template alias Studio_Badge::card/flag.phtml cannot be found. Give the exact source path relative to the module root for a storefront-only template, without a leading slash.",
+    "note": "Studio_Promo::tiles/list.phtml maps to view/frontend/templates/tiles/list.phtml inside the module. The alias prefix selects the module."
+  },
+  {
+    "id": "Q47",
+    "category": "Debugging and fault correction",
+    "question": "An installer mentions a layout update for full action name vendor_order_history but created vendor_order_index.xml. Give the correct module-relative XML file path for the storefront handle.",
+    "note": "The full action name catalog_product_view maps to view/frontend/layout/catalog_product_view.xml within a module."
+  },
+  {
+    "id": "Q48",
+    "category": "Debugging and fault correction",
+    "question": "An observer contains $observer->getEvent()->getData('item'). The emitter sends ['badge_item' => $item]. Give the corrected PHP chain using the same explicit methods, single quotes and no semicolon.",
+    "note": "An event with ['row_id' => $id] exposes $observer->getEvent()->getData('row_id'). The variable name is irrelevant."
+  },
+  {
+    "id": "Q49",
+    "category": "Debugging and fault correction",
+    "question": "A layout argument is named viewModel and the template calls the conventional magic getter getViewModel(). Give the corrected snake_case XML argument name only.",
+    "note": "For a magic getter getStockLabel(), the conventional block data key is stock_label. Apply the same word-boundary rule."
+  },
+  {
+    "id": "Q50",
+    "category": "Debugging and fault correction",
+    "question": "A template reads StoreConfig with a supplied $storeId, but a plugin always returns the default value. Restore the exact three-argument read on $this->scopeConfig for path 'badge/general/enabled' using imported ScopeInterface, the singular store constant, and $storeId. Give the getValue expression with single quotes and no semicolon.",
+    "note": "For a store override a typical call is $config->getValue('banner/title/text', ScopeInterface::SCOPE_STORE, $currentId). Passing only the path reads default scope."
+  }
+]
