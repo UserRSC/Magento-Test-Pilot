@@ -4,7 +4,7 @@ A small Magento Open Source 2.4.8 and Hyvä practice exercise. It checks how a l
 
 ## Run the exercise locally
 
-Use a Linux machine with Python 3.10+, the Hermes CLI on your PATH, and a local Ollama server listening at 127.0.0.1 on port 11434. The default model is `qwen4:35b-a3b`. To use another installed local model, add `--model NAME` to each Python command.
+Use a Linux machine with Python 3.10+, an installed Hermes Agent CLI, and a local Ollama server listening at 127.0.0.1 on port 11434. The default model is `qwen4:35b-a3b`. To use another installed local model, add `--model NAME` to each Python command.
 
 ```bash
 git clone https://github.com/UserRSC/Magento-Test-Pilot.git
@@ -16,6 +16,18 @@ python3 magnesium-pilot/run.py
 The first Python command checks the CLI options and installed model tag. The second runs the baseline and assisted sessions, allowing up to ten minutes per response. Use Ctrl+C to stop. The runner never executes code returned in an answer.
 
 Each session uses a temporary home, Hermes safe mode and an explicit loopback provider. A temporary adapter checks the model tag and task marker and omits tool definitions. The runner uses an existing model and can consume CPU or GPU time. It does not require a store, a model download, a new service or a GitHub token.
+
+## Update an existing clone
+
+```bash
+cd ~/Magento-Test-Pilot && git pull --ff-only && python3 magnesium-pilot/run.py
+```
+
+The normal run includes the prerequisite check. A failed check stops before inference.
+
+If a launcher relies on the original home directory, the runner also checks for an installed Hermes entry point under `~/.hermes/hermes-agent/` or the original `$HERMES_HOME/hermes-agent/`. Both the probe and each quiz session still use independent temporary home and profile directories. The runner prints the selected executable. Use `--hermes /absolute/path/to/hermes` to select only one executable.
+
+If the runner reports **no usable help**, compare `type -a hermes`, `hermes --version` and `hermes chat --help` in your normal shell. A failed launch or empty help page cannot establish which options the CLI supports. If it lists specific missing options, check the selected version and executable. The pilot requires safe mode and an explicit local endpoint. It never retries a quiz with a different provider.
 
 ## Read the result
 

@@ -75,7 +75,7 @@ class RunnerTests(unittest.TestCase):
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
     def invoke(self, *extra):
-        env = {"PATH": str(self.root) + os.pathsep + os.environ["PATH"],
+        env = {"HERMES_HOME": str(self.root / ".hermes"), "PATH": str(self.root) + os.pathsep + os.environ["PATH"],
                "HOME": str(self.root), "TEST_SENTINEL": "not forwarded"}
         with patch.dict(os.environ, env), patch.object(run, "OLLAMA_PORT", self.server.server_port), \
              patch.object(sys, "argv", ["run.py", "--model", "demo:local", *extra]), \
@@ -110,10 +110,55 @@ class RunnerTests(unittest.TestCase):
                 self.invoke("--model", name)
         self.assertEqual(self.server.calls, [])
 
-    def test_missing_cli_options_stop_before_inference(self):
-        self.cli.write_text("#!/bin/sh\necho 'old CLI'\n")
-        with self.assertRaisesRegex(RuntimeError, "Incompatible"):
+    def test_broken_home_launcher_uses_installed_entry_point_for_both_rounds(self):
+        entry = self.root / ".hermes/hermes-agent/venv/bin/hermes"
+        entry.parent.mkdir(parents=True)
+        entry.write_text(CLIENT)
+        entry.chmod(0o700)
+        self.cli.write_text('#!/bin/sh\nexec "$HOME/.hermes/hermes-agent/venv/bin/hermes" "$@"\n')
+        self.invoke()
+        self.assertEqual(len(self.server.calls), 2)
+        self.assertEqual(list((self.root / ".hermes").iterdir()), [entry.parents[2]])
+
+    def test_failed_help_is_not_a_missing_flag_or_secret_dump(self):
+        self.cli.write_text("#!/bin/sh\necho 'No such file: private-value --query' >&2\nexit 127\n")
+        with self.assertRaisesRegex(RuntimeError, "exit 127.*file or interpreter missing") as err:
             self.invoke()
+        self.assertNotIn("private-value", str(err.exception))
+        self.assertNotIn("--safe-mode", str(err.exception))
+        self.assertEqual(self.server.calls, [])
+
+    def test_empty_help_stops_before_inference(self):
+        self.cli.write_text("#!/bin/sh\nexit 0\n")
+        with self.assertRaisesRegex(RuntimeError, "no usable help"):
+            self.invoke()
+        self.assertEqual(self.server.calls, [])
+
+    def test_missing_cli_options_stop_before_inference(self):
+        self.cli.write_text("#!/bin/sh\necho '--quiet --max-turns --base-url --provider --api-key --model --query-file'\n")
+        with self.assertRaisesRegex(RuntimeError, "does not list --safe-mode, --query"):
+            self.invoke()
+        self.assertEqual(self.server.calls, [])
+
+    def test_explicit_cli_and_formatted_stderr_help(self):
+        other = self.root / "another hermes"
+        other.write_text("#!/bin/sh\nprintf '\\033[1m--safe-\\033[0mmode --quiet --max-turns "
+                         "--base-url --provider --api-key --model --query\\n' >&2\n")
+        other.chmod(0o700)
+        self.cli.write_text("#!/bin/sh\nexit 1\n")
+        self.invoke("--check", "--hermes", str(other))
+        self.assertEqual(self.server.calls, [])
+
+    def test_bad_explicit_path_never_uses_path_fallback(self):
+        with self.assertRaisesRegex(RuntimeError, "No executable"):
+            self.invoke("--hermes", str(self.root / "unknown"))
+        self.assertEqual(self.server.calls, [])
+
+    def test_timeout_does_not_echo_prompt_or_relay_token(self):
+        with patch.object(run.subprocess, "run", side_effect=run.subprocess.TimeoutExpired("sensitive", 600)):
+            with self.assertRaisesRegex(RuntimeError, "timed out") as err:
+                run.trial("hermes", "demo:local", "baseline")
+        self.assertNotIn("sensitive", str(err.exception))
         self.assertEqual(self.server.calls, [])
 
 
