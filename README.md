@@ -2,7 +2,11 @@
 
 A small Magento Open Source 2.4.8 and Hyvä practice exercise. It checks how a local model answers the same nine questions in two fresh Hermes sessions. The first session receives only a synthetic task. The second receives the same task with a worked example about a different entity.
 
-## Run the exercise locally
+## Controlled Qwen4 run
+
+Run `python3 -B magnesium-pilot/controller.py` on the local Linux host. The [Magnesium execution controller](magnesium-pilot/CONTROLLER.md) limits retries, isolates the two Hermes sessions and saves a private report. It stops on a second generation request or truncated response. Use the snapshot instructions in that guide if your checkout contains local edits.
+
+## Original runner
 
 Use a Linux machine with Python 3.10+, an installed Hermes Agent CLI, and a local Ollama server listening at 127.0.0.1 on port 11434. The default model is `qwen4:35b-a3b`. To use another installed local model, add `--model NAME` to each Python command.
 
